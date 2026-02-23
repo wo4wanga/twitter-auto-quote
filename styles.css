@@ -1,0 +1,102 @@
+/* Twitter Auto Quote - Content Script Styles */
+
+/* 通知样式 */
+.twitter-ai-notification {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 10000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease;
+  max-width: 300px;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.twitter-ai-notification-hide {
+  animation: slideOut 0.3s ease forwards;
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.twitter-ai-notification-info {
+  background: linear-gradient(135deg, #794bc4, #5c3a91);
+  color: white;
+}
+
+.twitter-ai-notification-success {
+  background: linear-gradient(135deg, #17bf63, #0f9d58);
+  color: white;
+}
+
+.twitter-ai-notification-warning {
+  background: linear-gradient(135deg, #ffad1f, #f08700);
+  color: white;
+}
+
+.twitter-ai-notification-error {
+  background: linear-gradient(135deg, #e0245e, #c81e50);
+  color: white;
+}
+
+/* 高亮正在处理的推文 */
+.twitter-ai-processing {
+  outline: 3px solid #794bc4 !important;
+  outline-offset: 2px;
+  animation: processingPulse 1.5s infinite;
+}
+
+@keyframes processingPulse {
+  0%, 100% {
+    outline-color: #794bc4;
+  }
+  50% {
+    outline-color: #a855f7;
+  }
+}
+
+/* 标记已处理的推文 */
+.twitter-ai-processed::after {
+  content: '💬';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+/* Quote 成功标记 */
+.twitter-ai-quoted {
+  border-left: 4px solid #794bc4 !important;
+}
+
+/* 倒计时样式 */
+.twitter-ai-countdown {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  z-index: 10001;
+  background: linear-gradient(135deg, #794bc4, #5c3a91) !important;
+}

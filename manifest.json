@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Twitter Auto Quote",
+  "version": "1.0.0",
+  "description": "自动引用热门推文生成高质量 Quote Post",
+  
+  "permissions": [
+    "storage",
+    "activeTab",
+    "sidePanel",
+    "tabs"
+  ],
+  
+  "host_permissions": [
+    "https://twitter.com/*",
+    "https://x.com/*",
+    "https://*/*"
+  ],
+  
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["https://twitter.com/*", "https://x.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "action": {
+    "default_title": "打开 Twitter Auto Quote 侧边栏"
+  }
+}
